@@ -671,7 +671,7 @@ void main(){
  if(k==6.||k==7.)alpha*=mix(1.,.51+.72*hair,t);
  if(k==10.)alpha*=mix(1.,.88,t);
  float branch=mix(.71,1.19,smoothstep(-.67,.68,position.z));
- alpha*=mix(tree>2.5?.58:tree>1.5?1.07:.747*branch,1.,smoothstep(.0,.42,t));
+ alpha*=mix(tree>2.5?.58:tree>1.5?1.07:.90*.747*branch,1.,smoothstep(.0,.42,t));
  alpha*=mix(1.,dustAlpha,t)*mix(1.,.122+.142*ink.y+.164*ink.w,smoothstep(.0,.72,lane));
  strength=alpha*exposure;
  flare=smoothstep(.992,.99995,ink.y)*pow(light,5.)*(1.-lane*.60);
@@ -1153,7 +1153,7 @@ function rasterHorse(g){
      const ix=X|0,iy=Y|0,bx0=X-ix,by0=Y-iy,l=iy*W+ix;
      const tree=detail[k+3],warm=tree>1.5&&v<.08;
      const pulse=.8+.21*sin(roll+t*(1.7+3.4*u));
-     const lit=mix(tree>1.5?2.05:.505+1.34*tree,(ink[k]+detail[k]*.89)*shade*3.36,v);
+     const lit=mix(tree>1.5?2.05:.90*(.505+1.34*tree),(ink[k]+detail[k]*.89)*shade*3.36,v);
      const e=min(3100,exposure*attenuation*lit*(.45+.88*u)*(.41+.59*pulse)*(78+312*grain[i]));
      const bias=warm?65536:1;
      light[l]+=((e*(1-bx0)*(1-by0))|0)*bias;light[l+1]+=((e*bx0*(1-by0))|0)*bias;
